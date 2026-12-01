@@ -270,6 +270,7 @@ def home():
         "endpoints": {
             "POST   /api/courses": "Add a new course",
             "GET    /api/courses": "Get all courses",
+            "GET    /api/courses/stats": "Get course statistics",
             "GET    /api/courses/<id>": "Get a specific course",
             "PUT    /api/courses/<id>": "Update a course",
             "DELETE /api/courses/<id>": "Delete a course",
@@ -315,6 +316,24 @@ def get_all_courses():
     with file_lock:
         courses = load_courses()
     return jsonify(courses), 200
+
+
+# STATS: GET /api/courses/stats
+@app.route("/api/courses/stats", methods=["GET"])
+def get_course_stats():
+    """Return the total number of courses and counts for each status."""
+    with file_lock:
+        courses = load_courses()
+
+    status_counts = {status: 0 for status in VALID_STATUSES}
+    for course in courses:
+        if course.get("status") in status_counts:
+            status_counts[course["status"]] += 1
+
+    return jsonify({
+        "total_courses": len(courses),
+        "status_counts": status_counts,
+    }), 200
 
 
 # READ ONE: GET /api/courses/<id>
