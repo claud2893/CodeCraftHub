@@ -22,7 +22,7 @@ import re         # Regular expressions (used to check the date format)
 import threading  # Provides a "lock" so two requests don't edit the file at once
 from datetime import datetime  # Creates timestamps and validates dates
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 
 # ---------------------------------------------------------------------------
 # App setup
@@ -276,6 +276,12 @@ def home():
             "DELETE /api/courses/<id>": "Delete a course",
         },
     })
+
+
+@app.route("/dashboard", methods=["GET"])
+def dashboard():
+    """Serve the course dashboard from the same origin as the API."""
+    return send_from_directory(BASE_DIR, "index.html")
 
 
 # CREATE: POST /api/courses

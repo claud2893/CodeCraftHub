@@ -9,10 +9,14 @@ no database setup. It demonstrates REST API design, JSON request and response
 handling, input validation, file-based persistence, HTTP status codes, and
 clear error responses.
 
+The course dashboard was created using [bolt.new](https://bolt.new) and is served
+by the Flask application at `/dashboard`.
+
 ## Features
 
 - Create, list, retrieve, update, and delete courses
 - View total course counts and counts by status
+- Manage courses and view course statistics in the browser dashboard
 - Generate course IDs and creation timestamps automatically
 - Validate required fields, data types, dates, and course statuses
 - Preserve file contents when storage errors occur
@@ -30,6 +34,7 @@ clear error responses.
 ```text
 .
 ├── app.py             # Flask application and API routes
+├── index.html         # Browser dashboard (created using bolt.new)
 ├── courses.json       # Course data persisted by the application
 ├── requirements.txt   # Python dependencies
 ├── CONTRIBUTING.md    # Contribution guidelines
@@ -72,6 +77,8 @@ python app.py
 The server is available at `http://127.0.0.1:5000`.
 
 `courses.json` is created automatically if it does not exist.
+
+Open the dashboard at `http://127.0.0.1:5000/dashboard`.
 
 ## API
 
