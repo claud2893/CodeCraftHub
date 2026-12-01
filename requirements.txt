@@ -1,0 +1,6 @@
+# CodeCraftHub dependencies
+# Install with: pip install -r requirements.txt
+
+# Flask web framework. Any 3.x version works with this project.
+# Flask automatically installs what it needs (Werkzeug, Jinja2, etc.).
+Flask>=3.0,<4.0
