@@ -204,7 +204,7 @@
       }
 
       .btn-primary {
-        background: var(--primary);
+        background: #8B5CF6;
         color: #fff;
       }
 
@@ -213,7 +213,7 @@
       }
 
       .btn-success {
-        background: var(--success);
+        background: #F59E0B;
         color: #fff;
       }
 
@@ -958,7 +958,7 @@
       });
 
       /* ---------- Delete ---------- */
-      async function deleteCourse(id, btn) {
+      async function handleDelete(id, btn) {
         withSpinner(btn, true, "Removing...");
         try {
           await apiRequest("/" + encodeURIComponent(id), { method: "DELETE" });
@@ -980,7 +980,7 @@
           if (course) openEditModal(course);
         } else if (deleteBtn) {
           if (confirm("Are you sure you want to remove this course?")) {
-            deleteCourse(deleteBtn.dataset.id, deleteBtn);
+            handleDelete(deleteBtn.dataset.id, deleteBtn);
           }
         }
       });
