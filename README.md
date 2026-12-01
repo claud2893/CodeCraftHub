@@ -12,6 +12,7 @@ clear error responses.
 ## Features
 
 - Create, list, retrieve, update, and delete courses
+- View total course counts and counts by status
 - Generate course IDs and creation timestamps automatically
 - Validate required fields, data types, dates, and course statuses
 - Preserve file contents when storage errors occur
@@ -84,6 +85,7 @@ The server is available at `http://127.0.0.1:5000`.
   "endpoints": {
     "POST   /api/courses": "Add a new course",
     "GET    /api/courses": "Get all courses",
+    "GET    /api/courses/stats": "Get course statistics",
     "GET    /api/courses/<id>": "Get a specific course",
     "PUT    /api/courses/<id>": "Update a course",
     "DELETE /api/courses/<id>": "Delete a course"
@@ -128,6 +130,27 @@ curl http://127.0.0.1:5000/api/courses
 ```
 
 Returns `200 OK`.
+
+### Get course statistics
+
+`GET /api/courses/stats`
+
+```bash
+curl http://127.0.0.1:5000/api/courses/stats
+```
+
+Returns `200 OK` with the total number of courses and a count for each status:
+
+```json
+{
+  "total_courses": 3,
+  "status_counts": {
+    "Not Started": 1,
+    "In Progress": 1,
+    "Completed": 1
+  }
+}
+```
 
 ### Get one course
 
